@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Địa Lí 12 - Ôn Tập HK1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiệu ứng chuyển động mượt mà */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+    .option-card {
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .option-card:active {
+      transform: scale(0.992);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm font-bold text-lg">
+          ĐL
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            Ôn Tập Trắc Nghiệm Địa Lí 12 (HK1)
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Đầy đủ 47 câu hỏi theo đề cương • Bài 2, 7, 8, 9, 11, 12
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Đồng hồ đếm giờ khi ở chế độ Thi thử -->
+        <div id="timerBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-semibold text-xs sm:text-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerText">45:00</span>
+        </div>
+
+        <!-- Nút xem đáp án nhanh / tổng quan -->
+        <button id="btnQuickKey" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>Đáp án nhanh</span>
+        </button>
+
+        <!-- Nút bật/tắt giao diện tối -->
+        <button id="btnThemeToggle" type="button" aria-label="Đổi giao diện sáng tối" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thông báo nổi (thay thế hoàn toàn alert/confirm) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 dark:bg-blue-600 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5">
+    <svg class="w-5 h-5 shrink-0 text-emerald-400 dark:text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Đã lưu tiến độ!</span>
+  </div>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- Bảng điều khiển bộ lọc, chế độ và tùy chọn -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Chọn bài học / chế độ tập trung -->
+        <div class="flex-1">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            Chọn phạm vi ôn tập
+          </label>
+          <div id="topicFilterGroup" class="flex flex-wrap gap-2">
+            <!-- Nút lọc bài sẽ được tạo bằng JS -->
+          </div>
+        </div>
+
+        <!-- Chế độ làm bài & tùy chọn trộn -->
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3 lg:shrink-0">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Chế độ
+            </label>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+              <button id="modePracticeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs">
+                Luyện tập ngay
+              </button>
+              <button id="modeExamBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                Thi thử tính giờ
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium cursor-pointer select-none">
+              <input id="toggleShuffleQ" type="checkbox" class="rounded text-blue-600 focus:ring-blue-500 w-4 h-4" />
+              <span>Trộn câu hỏi</span>
+            </label>
+
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium cursor-pointer select-none">
+              <input id="toggleShuffleO" type="checkbox" class="rounded text-blue-600 focus:ring-blue-500 w-4 h-4" />
+              <span>Trộn đáp án</span>
+            </label>
+
+            <button id="btnResetAll" type="button" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs sm:text-sm font-semibold transition">
+              Làm lại
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ & thống kê nhanh -->
+      <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">
+              Tiến độ: <span id="progressCount" class="text-blue-600 dark:text-blue-400">0 / 0</span> câu
+            </span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">
+              Đúng: <span id="correctCount">0</span>
+            </span>
+            <span class="text-rose-600 dark:text-rose-400 font-semibold">
+              Sai: <span id="wrongCount">0</span>
+            </span>
+            <span class="text-amber-600 dark:text-amber-400 font-semibold">
+              Gắn sao: <span id="starredCount">0</span>
+            </span>
+          </div>
+          <span id="progressPercent" class="font-bold text-slate-600 dark:text-slate-300">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-blue-600 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khung tổng kết điểm khi nộp bài hoặc hoàn thành -->
+    <section id="resultSummaryCard" class="hidden mb-6 bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide mb-2">
+            KẾT QUẢ BÀI LÀM
+          </span>
+          <h2 id="summaryTitle" class="text-xl sm:text-2xl font-extrabold">
+            Bạn đạt 0 / 10 điểm!
+          </h2>
+          <p id="summarySubtitle" class="text-blue-100 text-sm mt-1">
+            Hãy xem lại các câu sai và lời giải thích chi tiết bên dưới nhé.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btnFilterWrongAfterSubmit" type="button" class="px-4 py-2.5 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm shadow-xs transition">
+            Ôn các câu làm sai
+          </button>
+          <button id="btnHideSummary" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
+            Xem chi tiết từng câu
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bố cục chính: Cột câu hỏi bên trái + Bảng điều hướng số câu bên phải -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Danh sách câu hỏi -->
+      <div id="questionsContainer" class="lg:col-span-8 space-y-5">
+        <!-- Câu hỏi được render bởi JS -->
+      </div>
+
+      <!-- Bảng điều hướng số câu hỏi (Sticky trên desktop) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+              Bảng điều hướng câu hỏi
+            </h2>
+            <span id="navTotalBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              0 câu
+            </span>
+          </div>
+
+          <!-- Chú thích màu -->
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-400 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span>
+              <span>Trả lời đúng</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span>
+              <span>Trả lời sai</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-blue-600 inline-block"></span>
+              <span>Đã chọn (Thi thử)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md border-2 border-amber-400 bg-amber-50 dark:bg-amber-950/40 inline-block"></span>
+              <span>Có gắn dấu sao</span>
+            </div>
+          </div>
+
+          <!-- Lưới nút số câu -->
+          <div id="questionNavGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-80 overflow-y-auto p-0.5">
+            <!-- Các nút số câu được render bởi JS -->
+          </div>
+
+          <!-- Nút nộp bài / chấm điểm -->
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
+            <button id="btnSubmitQuiz" type="button" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Nộp bài &amp; Tính điểm</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnPrevQ" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition">
+                ← Câu trước
+              </button>
+              <button id="btnNextQ" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm transition">
+                Câu sau →
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modal Xem Đáp Án Nhanh -->
+  <div id="quickKeyModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            Bảng Đáp Án Nhanh Theo Đề Cương
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Đối chiếu đáp án khoanh trên giấy và ghi chú kiến thức trọng tâm
+          </p>
+        </div>
+        <button id="btnCloseQuickKey" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="quickKeyBody" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Nội dung đáp án nhanh được render bằng JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận đặt lại tiến độ -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-5 shadow-2xl">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+        Làm lại bài trắc nghiệm?
+      </h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">
+        Toàn bộ lựa chọn hiện tại và kết quả đã lưu trong trình duyệt sẽ được xóa để bạn bắt đầu lượt làm mới. (Dấu sao gắn cho câu hỏi vẫn được giữ lại).
+      </p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="btnCancelReset" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+          Hủy
+        </button>
+        <button id="btnConfirmReset" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+          Xác nhận làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * DỮ LIỆU CÂU HỎI ĐỊA LÍ LỚP 12 (HỌC KÌ 1)
+     * Trích xuất đầy đủ 47 câu hỏi từ 5 ảnh đề cương ôn tập.
+     * Mỗi câu hỏi gồm: id, lesson (mã bài), lessonTitle, numInLesson, prompt, options (A,B,C,D), correctKey, note, explanation.
+     */
+    const QUESTIONS_DATA = [
+      // ==================== BÀI 2: THIÊN NHIÊN NHIỆT ĐỚI ẨM GIÓ MÙA (Ảnh 1) ====================
+      {
+        id: "b2_q1",
+        lesson: "BÀI 2",
+        lessonTitle: "Bài 2. Thiên nhiên nhiệt đới ẩm gió mùa",
+        numInLesson: 1,
+        prompt: "Gió mùa Tây Nam và dải hội tụ nhiệt đới là nguyên nhân chủ yếu",
+        options: {
+          A: "gây mưa vào mùa hạ trên toàn lãnh thổ nước ta.",
+          B: "gây thời tiết lạnh, khô cho miền Bắc nước ta.",
+          C: "làm cho miền Bắc nước ta có mùa đông lạnh.",
+          D: "gây mưa phùn vào đầu mùa xuân trên toàn lãnh thổ nước ta."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Vào mùa hạ, gió mùa Tây Nam kết hợp với dải hội tụ nhiệt đới tạo nên lượng mưa lớn và tập trung vào mùa hạ trên phạm vi cả nước."
+      },
+      {
+        id: "b2_q2",
+        lesson: "BÀI 2",
+        lessonTitle: "Bài 2. Thiên nhiên nhiệt đới ẩm gió mùa",
+        numInLesson: 2,
+        prompt: "Từ 16°B trở vào Nam hầu như không có mùa đông lạnh vì",
+        options: {
+          A: "gió mùa Đông Bắc bị suy yếu dần và biến tính khi di chuyển từ Bắc vào Nam.",
+          B: "gió mùa Tây Nam mang thời tiết nóng, khô đến miền Nam nước ta.",
+          C: "gió mùa Tây Nam hoạt động yếu hơn.",
+          D: "gió mùa Đông Bắc chuyển hướng đông khi di chuyển từ Bắc vào Nam."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Khi thổi xuống phía nam (đặc biệt qua dãy Bạch Mã ở khoảng 16°B), gió mùa Đông Bắc suy yếu dần và biến tính nên miền Nam nóng quanh năm, không có mùa đông lạnh."
+      },
+      {
+        id: "b2_q3",
+        lesson: "BÀI 2",
+        lessonTitle: "Bài 2. Thiên nhiên nhiệt đới ẩm gió mùa",
+        numInLesson: 3,
+        prompt: "Từ 16°B trở vào Nam hầu như không chịu ảnh hưởng của",
+        options: {
+          A: "Tín phong.",
+          B: "gió mùa Tây Nam.",
+          C: "gió mùa Đông Bắc.",
+          D: "gió mùa Đông Nam."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Vĩ tuyến 16°B (dãy Bạch Mã) là ranh giới khí hậu quan trọng ngăn cản mạnh mẽ ảnh hưởng trực tiếp của gió mùa Đông Bắc vào phía Nam."
+      },
+      {
+        id: "b2_q4",
+        lesson: "BÀI 2",
+        lessonTitle: "Bài 2. Thiên nhiên nhiệt đới ẩm gió mùa",
+        numInLesson: 4,
+        prompt: "Vào đầu mùa hạ, hiện tượng khô, nóng ở dải đồng bằng ven biển miền Trung và phần phía nam của Tây Bắc là do",
+        options: {
+          A: "gió Đông Nam biến tính.",
+          B: "Tín phong đổi hướng.",
+          C: "gió Tây Nam vượt qua dãy Trường Sơn gây hiệu ứng phơn.",
+          D: "gió mùa Đông Bắc di chuyển qua lục địa đã biến tính."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Khối khí nhiệt đới ẩm từ Bắc Ấn Độ Dương thổi theo hướng Tây Nam vượt qua núi cao (Trường Sơn, Tây Bắc) trút mưa ở sườn đón gió, sang sườn khuất gió trở nên khô và nóng (hiệu ứng phơn)."
+      },
+      {
+        id: "b2_q5",
+        lesson: "BÀI 2",
+        lessonTitle: "Bài 2. Thiên nhiên nhiệt đới ẩm gió mùa",
+        numInLesson: 5,
+        prompt: "Vào đầu mùa đông, ở miền Bắc có thời tiết lạnh khô và ít mưa là do",
+        options: {
+          A: "gió mùa Đông Bắc đi qua lục địa Á - Âu.",
+          B: "dải hội tụ nhiệt đới di chuyển qua.",
+          C: "Tín phong bán cầu Bắc hoạt động mạnh.",
+          D: "gió mùa Tây Nam hoạt động mạnh."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Đầu mùa đông, gió mùa Đông Bắc từ cao áp Xibia tràn qua lục địa Á - Âu rộng lớn mang tính chất lạnh khô, gây rét khô đầu đông cho miền Bắc."
+      },
+      {
+        id: "b2_q6",
+        lesson: "BÀI 2",
+        lessonTitle: "Bài 2. Thiên nhiên nhiệt đới ẩm gió mùa",
+        numInLesson: 6,
+        prompt: "Vào đầu mùa hạ, gió mùa hạ đến nước ta xuất phát từ đâu?",
+        options: {
+          A: "Nam Ấn Độ Dương.",
+          B: "Bắc Ấn Độ Dương.",
+          C: "Áp cao Xi-bia.",
+          D: "Bắc Đại Tây Dương."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Vào đầu mùa hạ, khối khí xuất phát từ áp cao Bắc Ấn Độ Dương di chuyển theo hướng Tây Nam tới nước ta."
+      },
+
+      // ==================== BÀI 7: DÂN CƯ VIỆT NAM (Ảnh 1 & Ảnh 2) ====================
+      {
+        id: "b7_q1",
+        lesson: "BÀI 7",
+        lessonTitle: "Bài 7. Dân cư Việt Nam",
+        numInLesson: 1,
+        prompt: "Vùng kinh tế nào sau đây ở nước ta có mật độ dân số cao nhất?",
+        options: {
+          A: "Đồng bằng sông Hồng.",
+          B: "Đồng bằng sông Cửu Long.",
+          C: "Đông Nam Bộ.",
+          D: "Nam Trung Bộ."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Đồng bằng sông Hồng có lịch sử khai thác lãnh thổ lâu đời, điều kiện tự nhiên thuận lợi nên luôn có mật độ dân số cao nhất cả nước."
+      },
+      {
+        id: "b7_q2",
+        lesson: "BÀI 7",
+        lessonTitle: "Bài 7. Dân cư Việt Nam",
+        numInLesson: 2,
+        prompt: "Biểu hiện của xu hướng già hóa dân số ở nước ta hiện nay không phải là",
+        options: {
+          A: "tỉ lệ người trên 65 tăng.",
+          B: "tuổi thọ trung bình tăng.",
+          C: "tỉ lệ người từ 0-14 tăng.",
+          D: "tỉ lệ gia tăng dân số giảm."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Già hóa dân số gắn với tỉ lệ nhóm trẻ (0 - 14 tuổi) có xu hướng giảm, trong khi tỉ lệ người cao tuổi (từ 65 tuổi trở lên) và tuổi thọ trung bình tăng."
+      },
+      {
+        id: "b7_q3",
+        lesson: "BÀI 7",
+        lessonTitle: "Bài 7. Dân cư Việt Nam",
+        numInLesson: 3,
+        prompt: "Dân cư nước ta phân bố chưa hợp lí ảnh hưởng chủ yếu đến việc",
+        options: {
+          A: "khai thác tài nguyên, sử dụng lao động.",
+          B: "phát triển thị trường, giải quyết việc làm.",
+          C: "thu hút vốn đầu tư, phát triển đô thị hóa.",
+          D: "nâng cao thu nhập, tăng chất lượng sống."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Phân bố dân cư chưa hợp lí (đông ở đồng bằng, thưa ở miền núi) gây khó khăn trực tiếp cho việc khai thác hợp lí tài nguyên và sử dụng hiệu quả nguồn lao động giữa các vùng."
+      },
+      {
+        id: "b7_q4",
+        lesson: "BÀI 7",
+        lessonTitle: "Bài 7. Dân cư Việt Nam",
+        numInLesson: 4,
+        prompt: "Cơ cấu dân số theo giới tính của nước ta hiện nay",
+        options: {
+          A: "lứa tuổi sơ sinh có tỉ lệ nữ lớn hơn so với nam.",
+          B: "luôn giữ cân bằng giữa nam - nữ qua các năm.",
+          C: "nữ nhiều hơn nam, mất cân đối nghiêm trọng.",
+          D: "có tỉ số giới tính khác nhau giữa các nhóm tuổi."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Cơ cấu giới tính của nước ta có sự chênh lệch và biến động giữa các nhóm tuổi (nhóm trẻ em hiện có tỉ số giới tính khi sinh cao nghiêng về nam, trong khi nhóm tuổi cao có tỉ lệ nữ cao hơn)."
+      },
+      {
+        id: "b7_q5",
+        lesson: "BÀI 7",
+        lessonTitle: "Bài 7. Dân cư Việt Nam",
+        numInLesson: 5,
+        prompt: "Thế mạnh nổi bật nhất của nước ta trong thời kì cơ cấu dân số vàng là",
+        options: {
+          A: "tỉ lệ người cao tuổi lớn, giàu kinh nghiệm sản xuất.",
+          B: "lao động đông, trình độ chuyên môn kĩ thuật ở mức cao.",
+          C: "tỉ lệ trẻ em cao, nguồn lao động dự trữ rất lớn.",
+          D: "số người trong độ tuổi lao động nhiều, số người phụ thuộc ít."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Cơ cấu dân số vàng đặc trưng bởi nhóm dân số trong độ tuổi lao động (15 - 64 tuổi) chiếm tỉ trọng rất cao, gấp khoảng 2 lần nhóm người phụ thuộc."
+      },
+      {
+        id: "b7_q6",
+        lesson: "BÀI 7",
+        lessonTitle: "Bài 7. Dân cư Việt Nam",
+        numInLesson: 6,
+        prompt: "Miền núi nước ta dân cư thưa thớt chủ yếu do",
+        options: {
+          A: "có nhiều dân tộc ít người, sản xuất nhỏ.",
+          B: "nhiều thiên tai, công nghiệp còn hạn chế.",
+          C: "địa hình hiểm trở, kinh tế chậm phát triển.",
+          D: "nhiều đất dốc, giao thông còn khó khăn."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Địa hình hiểm trở, chia cắt cùng với kinh tế chậm phát triển là những nguyên nhân chủ yếu khiến mật độ dân cư ở miền núi còn thấp."
+      },
+
+      // ==================== BÀI 8: LAO ĐỘNG VÀ VIỆC LÀM (Ảnh 2) ====================
+      {
+        id: "b8_q1",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 1,
+        prompt: "Nước ta có dân số đông tạo ra thuận lợi chủ yếu nào sau đây?",
+        options: {
+          A: "Nguồn lao động dồi dào, thị trường tiêu thụ rộng lớn.",
+          B: "Nguồn lao động dồi dào, chất lượng lao động tăng lên.",
+          C: "Trình độ dân trí cao, lợi thế về thu hút đầu tư nước ngoài.",
+          D: "Tuổi thọ trung bình cao, có khả năng tiếp thu khoa học kĩ thuật."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Quy mô dân số đông giúp nước ta có nguồn lao động dồi dào bổ sung hằng năm và đồng thời là thị trường tiêu thụ hàng hóa, dịch vụ rộng lớn."
+      },
+      {
+        id: "b8_q2",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 2,
+        prompt: "Lao động nước ta không có thế mạnh nào sau đây?",
+        options: {
+          A: "Tỉ lệ đã qua đào tạo ngày càng tăng.",
+          B: "Có nhiều kinh nghiệm trong sản xuất.",
+          C: "Chất lượng đang ngày càng nâng lên.",
+          D: "Có trình độ chuyên môn kĩ thuật cao."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Tỉ lệ lao động có trình độ chuyên môn kĩ thuật cao của nước ta hiện vẫn còn hạn chế (chưa phải là thế mạnh nổi trội)."
+      },
+      {
+        id: "b8_q3",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 3,
+        prompt: "Lao động theo thành phần kinh tế ở nước ta hiện nay được sử dụng nhiều nhất trong",
+        options: {
+          A: "khu vực kinh tế Nhà nước.",
+          B: "nông nghiệp, lâm nghiệp và thủy sản.",
+          C: "công nghiệp và xây dựng.",
+          D: "khu vực kinh tế ngoài Nhà nước."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Khu vực kinh tế ngoài Nhà nước (kinh tế hộ, cá thể, tư nhân...) thu hút và sử dụng bộ phận lớn nhất lực lượng lao động nước ta."
+      },
+      {
+        id: "b8_q4",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 4,
+        prompt: "Hạn chế chủ yếu của lao động nước ta hiện nay là",
+        options: {
+          A: "chưa có kinh nghiệm trong công nghiệp.",
+          B: "số lao động chưa qua đào tạo còn nhiều.",
+          C: "chất lượng lao động chưa được cải thiện.",
+          D: "nhân lực đông và chưa có tính sáng tạo."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Dù tỉ lệ qua đào tạo đang tăng lên nhưng số lao động chưa qua đào tạo có bằng cấp/chứng chỉ vẫn chiếm tỉ lệ lớn, là hạn chế chủ yếu."
+      },
+      {
+        id: "b8_q5",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 5,
+        prompt: "Cơ cấu lao động phân theo thành thị và nông thôn ở nước ta hiện nay chuyển dịch theo hướng",
+        options: {
+          A: "giảm tỉ lệ lao động khu vực nông thôn.",
+          B: "có sự chuyển dịch nhanh và mạnh mẽ.",
+          C: "tỉ lệ lao động thành thị chiếm phần lớn.",
+          D: "không gắn liền với quá trình đô thị hoá."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Quá trình công nghiệp hóa, đô thị hóa làm tỉ lệ lao động ở nông thôn giảm dần và tỉ lệ lao động ở thành thị tăng lên."
+      },
+      {
+        id: "b8_q6",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 6,
+        prompt: "Lao động nước ta tập trung chủ yếu ở ngành kinh tế nào sau đây?",
+        options: {
+          A: "Nông nghiệp.",
+          B: "Công nghiệp.",
+          C: "Dịch vụ.",
+          D: "Thủy sản."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C (Lưu ý kiến thức Địa lí: tỉ trọng lao động nông - lâm - thủy sản đang giảm dần, trong khi công nghiệp và dịch vụ tăng; trên đề cương của bạn khoanh C - Dịch vụ).",
+        explanation: "Trên phiếu đề cương của bạn khoanh đáp án C (Dịch vụ). Lưu ý đối chiếu kiến thức sách giáo khoa Địa lí 12: cơ cấu lao động theo ngành đang chuyển dịch theo hướng giảm tỉ trọng nông - lâm - thủy sản, tăng tỉ trọng công nghiệp - xây dựng và dịch vụ."
+      },
+      {
+        id: "b8_q7",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 7,
+        prompt: "Nguyên nhân chủ yếu làm cho số việc làm mới ở nước ta tăng lên hằng năm là",
+        options: {
+          A: "xuất khẩu lao động được đẩy mạnh sang nhiều thị trường.",
+          B: "kinh tế tăng trưởng, các ngành nghề và loại hình sản xuất ngày càng đa dạng.",
+          C: "tỉ lệ lao động qua đào tạo tăng lên nhanh.",
+          D: "nguồn vốn đầu tư nước ngoài tăng lên."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Kinh tế phát triển, mở rộng quy mô sản xuất và đa dạng hóa ngành nghề, loại hình kinh doanh tạo ra nhiều chỗ làm việc mới mỗi năm."
+      },
+      {
+        id: "b8_q8",
+        lesson: "BÀI 8",
+        lessonTitle: "Bài 8. Lao động và việc làm",
+        numInLesson: 8,
+        prompt: "Các đô thị lớn ở nước ta là nơi tập trung đông đảo lao động có trình độ cao chủ yếu do",
+        options: {
+          A: "mức sống cao, nhiều đầu tư nước ngoài.",
+          B: "hạ tầng hoàn thiện, trình độ dân trí cao.",
+          C: "nhiều loại hình đào tạo, kinh tế phát triển.",
+          D: "ngành nghề đa dạng, thu hút nhập cư."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Các đô thị lớn tập trung nhiều trường đại học, cao đẳng, viện nghiên cứu và cơ sở kinh tế phát triển nên thu hút và đào tạo nhiều lao động trình độ cao."
+      },
+
+      // ==================== BÀI 9: ĐÔ THỊ HÓA (Ảnh 3) ====================
+      {
+        id: "b9_q1",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 1,
+        prompt: "Quá trình đô thị hóa ở nước ta hiện nay có đặc điểm nào sau đây?",
+        options: {
+          A: "Xu hướng phát triển xanh hóa đô thị.",
+          B: "Không gian đô thị dần bị thu hẹp.",
+          C: "Tỉ lệ dân thành thị có xu hướng giảm.",
+          D: "Gia tăng dân số cơ học có xu hướng giảm."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Đô thị hóa hiện đại ở nước ta chú trọng phát triển bền vững, tăng không gian xanh, hướng tới đô thị xanh, thông minh."
+      },
+      {
+        id: "b9_q2",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 2,
+        prompt: "Đô thị hóa ở nước ta hiện nay có đặc điểm nào sau đây?",
+        options: {
+          A: "Chức năng không thay đổi.",
+          B: "Gắn với công nghiệp hóa.",
+          C: "Phân bố đồng đều theo vùng.",
+          D: "Trình độ cao so với thế giới."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Quá trình đô thị hóa gắn chặt với công nghiệp hóa, hiện đại hóa và sự phát triển của các khu công nghiệp, khu kinh tế."
+      },
+      {
+        id: "b9_q3",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 3,
+        prompt: "Đặc điểm nào sau đây đúng về mạng lưới đô thị ở nước ta hiện nay?",
+        options: {
+          A: "Đô thị phân bố đồng đều giữa các vùng.",
+          B: "Phần lớn đô thị có quy mô dân số nhỏ và vừa.",
+          C: "Đô thị đặc biệt và đô thị loại I chiếm số lượng nhiều nhất.",
+          D: "Chức năng chủ yếu của các đô thị là sản xuất nông nghiệp."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Mạng lưới đô thị nước ta có số lượng đô thị ngày càng tăng, phần lớn có quy mô dân số nhỏ và vừa."
+      },
+      {
+        id: "b9_q4",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 4,
+        prompt: "Trong giai đoạn hiện nay, tỉ lệ dân thành thị nước ta",
+        options: {
+          A: "không thay đổi.",
+          B: "luôn biến động.",
+          C: "giảm liên tục.",
+          D: "tăng liên tục."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Tỉ lệ dân thành thị ở nước ta có xu hướng tăng liên tục qua các năm cùng với quá trình đô thị hóa."
+      },
+      {
+        id: "b9_q5",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 5,
+        prompt: "Vùng có tỉ lệ dân thành thị lớn nhất nước ta là",
+        options: {
+          A: "Đồng bằng sông Hồng.",
+          B: "Trung du và miền núi phía Bắc.",
+          C: "Đồng bằng sông Cửu Long.",
+          D: "Đông Nam Bộ."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Đông Nam Bộ là vùng có trình độ phát triển kinh tế - công nghiệp - dịch vụ cao và có tỉ lệ dân thành thị lớn nhất cả nước."
+      },
+      {
+        id: "b9_q6",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 6,
+        prompt: "Nguyên nhân chủ yếu làm cho trình độ đô thị hoá ở nước ta còn thấp là",
+        options: {
+          A: "nền kinh tế phát triển chưa cao, quá trình công nghiệp hoá còn chậm.",
+          B: "diện tích đồng bằng quá nhỏ, không đủ đất để xây dựng đô thị.",
+          C: "dân cư tập trung chủ yếu ở miền núi và cao nguyên.",
+          D: "quy mô dân số cả nước nhỏ, tỉ lệ gia tăng dân số tự nhiên rất thấp."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Trình độ đô thị hóa phụ thuộc vào trình độ phát triển kinh tế và công nghiệp hóa; kinh tế còn đang phát triển khiến mức độ đô thị hóa chưa cao."
+      },
+      {
+        id: "b9_q7",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 7,
+        prompt: "Đặc điểm nào sau đây đúng về mạng lưới đô thị ở nước ta hiện nay?",
+        options: {
+          A: "Đô thị phân bố đồng đều giữa các vùng.",
+          B: "Phần lớn đô thị có quy mô dân số nhỏ và vừa.",
+          C: "Đô thị đặc biệt và đô thị loại I chiếm số lượng nhiều nhất.",
+          D: "Chức năng chủ yếu của các đô thị là sản xuất nông nghiệp."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Phần lớn các đô thị ở nước ta hiện nay có quy mô dân số nhỏ và vừa."
+      },
+      {
+        id: "b9_q8",
+        lesson: "BÀI 9",
+        lessonTitle: "Bài 9. Đô thị hóa",
+        numInLesson: 8,
+        prompt: "Phát biểu nào sau đây đúng về ảnh hưởng của đô thị hoá đến kinh tế nước ta?",
+        options: {
+          A: "Thúc đẩy chuyển dịch cơ cấu kinh tế, tăng trưởng kinh tế.",
+          B: "Làm giảm nhu cầu tiêu dùng, thu hẹp thị trường trong nước.",
+          C: "Thúc đẩy quá trình chuyển dịch lao động từ phi nông nghiệp sang nông nghiệp.",
+          D: "Làm giảm nguồn lao động có trình độ cao ở các thành phố lớn."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Đô thị hóa đóng góp lớn vào GDP, thúc đẩy chuyển dịch cơ cấu kinh tế theo hướng công nghiệp, dịch vụ và mở rộng thị trường tiêu thụ."
+      },
+
+      // ==================== BÀI 11: CHUYỂN DỊCH CƠ CẤU KINH TẾ (Ảnh 3 & Ảnh 4) ====================
+      {
+        id: "b11_q1",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 1,
+        prompt: "Cơ cấu kinh tế theo lãnh thổ ở nước ta hiện nay đang chuyển dịch theo hướng",
+        options: {
+          A: "hình thành các vùng chuyên canh sản xuất hàng hóa.",
+          B: "giảm tỉ trọng ngành trồng trọt, tăng ngành chăn nuôi.",
+          C: "tăng tỉ trọng các sản phẩm có chất lượng cao cấp.",
+          D: "giảm số lượng các khu công nghiệp, khu chế xuất."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Chuyển dịch cơ cấu kinh tế theo lãnh thổ gắn với hình thành các vùng chuyên canh nông nghiệp, các vùng kinh tế trọng điểm và vùng động lực."
+      },
+      {
+        id: "b11_q2",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 2,
+        prompt: "Cơ cấu ngành kinh tế của nước ta hiện nay đang chuyển dịch theo hướng",
+        options: {
+          A: "tăng nhanh tỉ trọng của nhóm ngành nông nghiệp, lâm nghiệp, thủy sản.",
+          B: "giảm tỉ trọng nông - lâm - thủy sản; tăng công nghiệp - xây dựng và dịch vụ.",
+          C: "khu vực dịch vụ luôn có xu hướng tăng nhanh nhất và chiếm tỉ trọng nhỏ nhất.",
+          D: "giảm cả tỉ trọng và quy mô của nhóm ngành nông - lâm - thủy sản."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Xu hướng chuyển dịch cơ cấu ngành kinh tế của nước ta là giảm tỉ trọng khu vực I (nông, lâm, thủy sản), tăng tỉ trọng khu vực II (công nghiệp, xây dựng) và khu vực III (dịch vụ)."
+      },
+      {
+        id: "b11_q3",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 3,
+        prompt: "Mục đích chủ yếu của việc phát triển khu vực kinh tế ngoài Nhà nước là",
+        options: {
+          A: "giải quyết việc làm, khai thác tốt tài nguyên.",
+          B: "phát huy nguồn lực, động lực tăng trưởng.",
+          C: "thu hút nguồn vốn, công nghệ nước ngoài.",
+          D: "hội nhập quốc tế, nâng chất lượng lao động."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Phát triển khu vực kinh tế ngoài Nhà nước nhằm huy động và phát huy hiệu quả các nguồn lực trong xã hội, tạo động lực quan trọng cho tăng trưởng kinh tế."
+      },
+      {
+        id: "b11_q4",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 4,
+        prompt: "Biểu hiện rõ nhất của chuyển dịch cơ cấu kinh tế theo lãnh thổ ở nước ta là",
+        options: {
+          A: "tỉ trọng nhóm ngành nông – lâm – thủy sản giảm.",
+          B: "tỉ trọng khu vực kinh tế ngoài Nhà nước tăng.",
+          C: "tỉ trọng ngành chăn nuôi trong nông nghiệp tăng.",
+          D: "hình thành các vùng kinh tế trọng điểm và vùng động lực tăng trưởng."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Sự hình thành các vùng kinh tế trọng điểm và các vùng động lực tăng trưởng là biểu hiện rõ nét của chuyển dịch cơ cấu kinh tế theo lãnh thổ."
+      },
+      {
+        id: "b11_q5",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 5,
+        prompt: "Nhận xét nào sau đây đúng với biểu đồ về cơ cấu GDP theo ngành kinh tế giai đoạn 2010 - 2022?",
+        options: {
+          A: "Tỉ trọng ngành nông, lâm nghiệp và thủy sản có xu hướng tăng.",
+          B: "Tỉ trọng ngành công nghiệp và xây dựng và ngành dịch vụ tăng.",
+          C: "Dịch vụ chiếm tỉ trọng nhỏ nhất và luôn tăng trong cơ cấu GDP.",
+          D: "Giá trị của thuế sản phẩm trừ trợ cấp sản phẩm giảm 2,47%."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: Trên ảnh có khoanh B và D. Theo biểu đồ 2010–2022: Dịch vụ tăng từ 33,02% lên 38,48%, Công nghiệp và xây dựng duy trì tỉ trọng cao (~40–42%), còn phần dưới cùng là thuế sản phẩm trừ trợ cấp sản phẩm giảm từ 15,30% xuống 11,88% (chênh lệch điểm phần trăm là 3,42).",
+        explanation: "Trên phiếu đề cương có khoanh cả B và D. Đối chiếu số liệu biểu đồ giai đoạn 2010–2022: Dịch vụ tăng rõ rệt (từ 33,02% năm 2010 lên 38,48% năm 2022), nhóm Công nghiệp và xây dựng ở mức cao (40,63% năm 2010 và 41,14% năm 2022); phần thuế sản phẩm trừ trợ cấp sản phẩm giảm từ 15,30% xuống 11,88%."
+      },
+      {
+        id: "b11_q6",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 6,
+        prompt: "Cơ cấu GDP phân theo thành phần kinh tế nước ta chuyển biến rõ rệt chủ yếu do",
+        options: {
+          A: "lao động dồi dào, tăng hằng năm, mức sống nâng cao.",
+          B: "tăng trưởng kinh tế nhanh, ứng dụng công nghệ mới.",
+          C: "thúc đẩy sự phát triển công nghiệp, dịch vụ mở rộng.",
+          D: "chuyển sang nền kinh tế thị trường, hội nhập quốc tế."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Việc đổi mới, chuyển sang nền kinh tế thị trường định hướng xã hội chủ nghĩa và hội nhập quốc tế làm các thành phần kinh tế (đặc biệt khu vực ngoài Nhà nước và có vốn đầu tư nước ngoài) phát triển mạnh."
+      },
+      {
+        id: "b11_q7",
+        lesson: "BÀI 11",
+        lessonTitle: "Bài 11. Chuyển dịch cơ cấu kinh tế",
+        numInLesson: 7,
+        prompt: "Ý nghĩa chủ yếu của việc chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hoá, hiện đại hoá ở nước ta là",
+        options: {
+          A: "nâng cao hiệu quả sử dụng các nguồn lực, thúc đẩy tăng trưởng kinh tế.",
+          B: "chuyển toàn bộ lao động nông nghiệp sang các ngành công nghiệp và dịch vụ.",
+          C: "xoá bỏ sự chênh lệch về trình độ phát triển giữa các vùng.",
+          D: "giảm nhu cầu về vốn đầu tư và công nghệ trong sản xuất."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Chuyển dịch cơ cấu kinh tế hợp lí giúp khai thác tốt hơn các nguồn lực tự nhiên, con người, vốn, khoa học - công nghệ và thúc đẩy tăng trưởng kinh tế bền vững."
+      },
+
+      // ==================== BÀI 12: VẤN ĐỀ PHÁT TRIỂN NÔNG NGHIỆP (Ảnh 4 & Ảnh 5) ====================
+      {
+        id: "b12_q1",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 1,
+        prompt: "Ngành trồng trọt nước ta hiện nay",
+        options: {
+          A: "có thế mạnh về các sản phẩm ôn đới.",
+          B: "có giá trị sản xuất ngày càng giảm.",
+          C: "phân bố chủ yếu ở khu vực đồi núi.",
+          D: "hướng tới nông nghiệp thông minh."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Trồng trọt nước ta có thế mạnh nhiệt đới, đang đẩy mạnh ứng dụng khoa học - công nghệ, chuyển đổi số, hướng tới nông nghiệp xanh và nông nghiệp thông minh."
+      },
+      {
+        id: "b12_q2",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 2,
+        prompt: "Cà phê được phân bố nhiều nhất ở vùng kinh tế nào sau đây?",
+        options: {
+          A: "Duyên hải Nam Trung Bộ và Tây Nguyên.",
+          B: "Bắc Trung Bộ.",
+          C: "Đông Nam Bộ.",
+          D: "Đồng bằng sông Hồng."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Tây Nguyên (cùng vùng lân cận/duyên hải Nam Trung Bộ) có đất bazan màu mỡ và khí hậu phù hợp nên là vùng trồng cà phê lớn nhất nước ta."
+      },
+      {
+        id: "b12_q3",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 3,
+        prompt: "Loại hình vật nuôi cung cấp sản lượng thịt quan trọng nhất ở nước ta hiện nay là",
+        options: {
+          A: "lợn.",
+          B: "bò.",
+          C: "gà.",
+          D: "trâu."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Thịt lợn chiếm tỉ trọng cao nhất trong cơ cấu sản lượng thịt các loại ở nước ta hiện nay."
+      },
+      {
+        id: "b12_q4",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 4,
+        prompt: "Cây công nghiệp có nguồn gốc cận nhiệt ở nước ta là",
+        options: {
+          A: "cây điều.",
+          B: "cây chè.",
+          C: "cây mía.",
+          D: "cây lạc."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Cây chè có nguồn gốc cận nhiệt, phát triển thuận lợi ở vùng trung du và miền núi phía Bắc, cao nguyên Lâm Đồng."
+      },
+      {
+        id: "b12_q5",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 5,
+        prompt: "Cây trồng nào sau đây thuộc cây công nghiệp hằng năm ở nước ta?",
+        options: {
+          A: "Cà phê.",
+          B: "Cao su.",
+          C: "Hồ tiêu.",
+          D: "Đậu tương."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Đậu tương (đậu nành) là cây công nghiệp hằng năm; còn cà phê, cao su, hồ tiêu là cây công nghiệp lâu năm."
+      },
+      {
+        id: "b12_q6",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 6,
+        prompt: "Cây trồng nào sau đây ở nước ta là cây công nghiệp lâu năm?",
+        options: {
+          A: "Mía.",
+          B: "Lạc.",
+          C: "Điều.",
+          D: "Đậu tương."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Điều là cây công nghiệp lâu năm; mía, lạc, đậu tương là cây công nghiệp hằng năm."
+      },
+      {
+        id: "b12_q7",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 7,
+        prompt: "Cây công nghiệp lâu năm ở nước ta là",
+        options: {
+          A: "thuốc lá.",
+          B: "hồ tiêu.",
+          C: "đậu tương.",
+          D: "mía."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Hồ tiêu là cây công nghiệp lâu năm; thuốc lá, đậu tương, mía là cây công nghiệp hằng năm."
+      },
+      {
+        id: "b12_q8",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 8,
+        prompt: "Cây công nghiệp ở nước ta",
+        options: {
+          A: "chủ yếu có nguồn gốc nhiệt đới.",
+          B: "chỉ tập trung ở khu vực đồi núi.",
+          C: "cơ cấu cây trồng chưa đa dạng.",
+          D: "hoàn toàn tiêu thụ ở trong nước."
+        },
+        correctKey: "A",
+        note: "Đáp án khoanh trên giấy: A",
+        explanation: "Nhờ khí hậu nhiệt đới ẩm gió mùa, cây công nghiệp nước ta chủ yếu có nguồn gốc nhiệt đới (như cao su, cà phê, hồ tiêu, điều, mía, lạc...)."
+      },
+      {
+        id: "b12_q9",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 9,
+        prompt: "Để nâng cao năng suất cây công nghiệp, nước ta cần tăng",
+        options: {
+          A: "lao động.",
+          B: "diện tích.",
+          C: "thâm canh.",
+          D: "quảng canh."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Thâm canh (áp dụng giống mới, phân bón, tưới tiêu, chăm sóc kĩ thuật trên cùng một đơn vị diện tích) là biện pháp chủ yếu để nâng cao năng suất cây trồng."
+      },
+      {
+        id: "b12_q10",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 10,
+        prompt: "Vùng có số lượng đàn lợn lớn nhất nước ta hiện nay là",
+        options: {
+          A: "Đồng bằng sông Hồng.",
+          B: "Đồng bằng sông Cửu Long.",
+          C: "Bắc Trung Bộ và Duyên hải miền Trung.",
+          D: "Trung du và miền núi phía Bắc."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Trên phiếu đề cương của bạn khoanh đáp án D (Trung du và miền núi phía Bắc). Ôn tập kĩ cả số liệu từng năm để đối chiếu chính xác với đề cương trên lớp."
+      },
+      {
+        id: "b12_q11",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 11,
+        prompt: "Cây công nghiệp lâu năm được trồng chủ yếu trên",
+        options: {
+          A: "đất phèn.",
+          B: "đất phù sa.",
+          C: "đất feralit.",
+          D: "đất pha cát."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Đất feralit phân bố rộng ở vùng đồi núi nước ta, tầng đất dày, thoát nước tốt, rất thích hợp cho các cây công nghiệp lâu năm."
+      },
+      {
+        id: "b12_q12",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 12,
+        prompt: "Chăn nuôi theo hướng hàng hóa ở nước ta gắn liền với việc phát triển",
+        options: {
+          A: "khu chế xuất.",
+          B: "các trang trại.",
+          C: "các lâm trường.",
+          D: "đồng cỏ tự nhiên."
+        },
+        correctKey: "B",
+        note: "Đáp án khoanh trên giấy: B",
+        explanation: "Chăn nuôi theo hướng sản xuất hàng hóa gắn liền với hình thức trang trại quy mô lớn, áp dụng quy trình kĩ thuật và liên kết tiêu thụ."
+      },
+      {
+        id: "b12_q13",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 13,
+        prompt: "Biện pháp thúc đẩy xuất khẩu và nâng cao giá trị sản phẩm cây chè nước ta là",
+        options: {
+          A: "phân bố gắn liền với đất feralit.",
+          B: "đầu tư máy móc trong thu hoạch.",
+          C: "tập trung vào thị trường khu vực.",
+          D: "xây dựng thương hiệu sản phẩm."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Xây dựng thương hiệu, nâng cao chất lượng, chế biến sâu và đạt chuẩn an toàn giúp nâng cao giá trị gia tăng và khả năng xuất khẩu của chè Việt Nam."
+      },
+      {
+        id: "b12_q14",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 14,
+        prompt: "Nguồn thức ăn chủ yếu cho chăn nuôi lợn theo hướng sản xuất hàng hóa ở nước ta hiện nay là từ",
+        options: {
+          A: "phụ phẩm ngành thủy sản.",
+          B: "phụ phẩm ngành chăn nuôi.",
+          C: "phụ phẩm ngành trồng trọt.",
+          D: "công nghiệp chế biến."
+        },
+        correctKey: "D",
+        note: "Đáp án khoanh trên giấy: D",
+        explanation: "Chăn nuôi lợn quy mô hàng hóa sử dụng chủ yếu thức ăn hỗn hợp, thức ăn công nghiệp từ ngành công nghiệp chế biến thức ăn chăn nuôi."
+      },
+      {
+        id: "b12_q15",
+        lesson: "BÀI 12",
+        lessonTitle: "Bài 12. Vấn đề phát triển nông nghiệp",
+        numInLesson: 15,
+        prompt: "Chăn nuôi bò sữa phát triển khá mạnh ở ven thành phố lớn chủ yếu do",
+        options: {
+          A: "truyền thống chăn nuôi của vùng ngoại thành.",
+          B: "điều kiện chăm sóc thuận lợi.",
+          C: "nhu cầu của thị trường lớn.",
+          D: "cơ sở kĩ thuật phục vụ chăn nuôi hiện đại."
+        },
+        correctKey: "C",
+        note: "Đáp án khoanh trên giấy: C",
+        explanation: "Các thành phố lớn có dân cư đông, mức sống cao nên nhu cầu tiêu thụ sữa tươi và sản phẩm từ sữa rất lớn, thúc đẩy chăn nuôi bò sữa vùng ven đô."
+      }
+    ];
+
+    const LESSONS_META = [
+      { id: "ALL", label: "Tất cả câu hỏi (47)" },
+      { id: "BÀI 2", label: "Bài 2: Thiên nhiên NĐA gió mùa (6)" },
+      { id: "BÀI 7", label: "Bài 7: Dân cư Việt Nam (6)" },
+      { id: "BÀI 8", label: "Bài 8: Lao động & Việc làm (8)" },
+      { id: "BÀI 9", label: "Bài 9: Đô thị hóa (8)" },
+      { id: "BÀI 11", label: "Bài 11: Chuyển dịch cơ cấu KT (7)" },
+      { id: "BÀI 12", label: "Bài 12: Phát triển nông nghiệp (15)" },
+      { id: "WRONG_OR_STAR", label: "Ôn câu sai / Đánh dấu sao" }
+    ];
+
+    const STORAGE_KEY = "dia_ly_12_hk1_quiz_state_v1";
+
+    // Trạng thái ứng dụng
+    let appState = {
+      filter: "ALL",
+      mode: "practice", // 'practice' | 'exam'
+      shuffleQ: false,
+      shuffleO: false,
+      answers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      starred: {}, // { [questionId]: boolean }
+      submitted: false,
+      darkMode: false,
+      optionOrder: {}, // { [questionId]: ['B', 'A', 'D', 'C'] }
+      questionOrder: [], // mảng id câu hỏi
+      activeQuestionId: null,
+      examSecondsLeft: 45 * 60
+    };
+
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    // Hiển thị thông báo ngắn gọn thay thế alert()
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      const textEl = document.getElementById("toastMessage");
+      textEl.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2600);
+    }
+
+    // Lưu trạng thái vào localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn("Không thể lưu vào localStorage:", err);
+      }
+    }
+
+    // Tải trạng thái từ localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            answers: parsed.answers || {},
+            starred: parsed.starred || {},
+            optionOrder: parsed.optionOrder || {},
+            questionOrder: Array.isArray(parsed.questionOrder) && parsed.questionOrder.length > 0
+              ? parsed.questionOrder
+              : QUESTIONS_DATA.map(q => q.id)
+          };
+        } else {
+          appState.questionOrder = QUESTIONS_DATA.map(q => q.id);
+        }
+      } catch (err) {
+        console.warn("Lỗi đọc localStorage:", err);
+        appState.questionOrder = QUESTIONS_DATA.map(q => q.id);
+      }
+
+      if (appState.darkMode) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    // Thuật toán trộn mảng Fisher-Yates
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Tạo hoặc làm mới thứ tự đáp án cho từng câu hỏi
+    function regenerateOptionOrders(forceShuffle) {
+      const keys = ["A", "B", "C", "D"];
+      QUESTIONS_DATA.forEach(q => {
+        appState.optionOrder[q.id] = forceShuffle ? shuffleArray(keys) : [...keys];
+      });
+    }
+
+    // Làm mới thứ tự câu hỏi
+    function regenerateQuestionOrder(forceShuffle) {
+      const allIds = QUESTIONS_DATA.map(q => q.id);
+      appState.questionOrder = forceShuffle ? shuffleArray(allIds) : allIds;
+    }
+
+    // Lấy danh sách câu hỏi đang hiển thị theo bộ lọc hiện tại
+    function getFilteredQuestions() {
+      const ordered = appState.questionOrder
+        .map(id => QUESTIONS_DATA.find(q => q.id === id))
+        .filter(Boolean);
+
+      if (appState.filter === "ALL") {
+        return ordered;
+      }
+      if (appState.filter === "WRONG_OR_STAR") {
+        return ordered.filter(q => {
+          const isStar = !!appState.starred[q.id];
+          const chosen = appState.answers[q.id];
+          const isWrong = chosen && chosen !== q.correctKey;
+          return isStar || isWrong;
+        });
+      }
+      return ordered.filter(q => q.lesson === appState.filter);
+    }
+
+    // Định dạng thời gian MM:SS
+    function formatSeconds(sec) {
+      const safe = Math.max(0, sec);
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // Quản lý đồng hồ thi thử
+    function updateTimerUI() {
+      const badge = document.getElementById("timerBadge");
+      const text = document.getElementById("timerText");
+      if (appState.mode === "exam" && !appState.submitted) {
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+        text.textContent = formatSeconds(appState.examSecondsLeft);
+      } else {
+        badge.classList.add("hidden");
+        badge.classList.remove("flex");
+      }
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      if (appState.mode !== "exam" || appState.submitted) {
+        updateTimerUI();
+        return;
+      }
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        appState.examSecondsLeft -= 1;
+        updateTimerUI();
+        if (appState.examSecondsLeft <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz(true);
+        } else if (appState.examSecondsLeft % 10 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    // Render các nút lọc bài học
+    function renderTopicFilters() {
+      const group = document.getElementById("topicFilterGroup");
+      group.innerHTML = "";
+
+      LESSONS_META.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = appState.filter === item.id;
+        btn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+          active
+            ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+            : "bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+        }`;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          appState.filter = item.id;
+          saveState();
+          renderAll();
+        });
+        group.appendChild(btn);
+      });
+    }
+
+    // Render thanh tiến độ và thống kê
+    function renderStats() {
+      const list = getFilteredQuestions();
+      const total = list.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      let starred = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        if (appState.starred[q.id]) starred += 1;
+      });
+
+      list.forEach(q => {
+        const chosen = appState.answers[q.id];
+        if (chosen) {
+          answered += 1;
+          if (chosen === q.correctKey) correct += 1;
+          else wrong += 1;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById("progressCount").textContent = `${answered} / ${total}`;
+      document.getElementById("correctCount").textContent = correct;
+      document.getElementById("wrongCount").textContent = wrong;
+      document.getElementById("starredCount").textContent = starred;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+      document.getElementById("navTotalBadge").textContent = `${total} câu`;
+    }
+
+    // Render danh sách câu hỏi
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const list = getFilteredQuestions();
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
+            <p class="font-bold text-slate-800 dark:text-slate-100 text-base">
+              Chưa có câu hỏi nào trong mục này
+            </p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              ${appState.filter === "WRONG_OR_STAR"
+                ? "Bạn chưa có câu trả lời sai hoặc câu nào được gắn dấu sao."
+                : "Hãy thử chọn phạm vi bài học khác."}
+            </p>
+            <button type="button" onclick="resetFilterToAll()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+              Xem tất cả 47 câu hỏi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!appState.activeQuestionId || !list.some(q => q.id === appState.activeQuestionId)) {
+        appState.activeQuestionId = list[0].id;
+      }
+
+      list.forEach((q, idx) => {
+        const userChoice = appState.answers[q.id] || null;
+        const isStarred = !!appState.starred[q.id];
+        const showFeedback = appState.mode === "practice" ? !!userChoice : appState.submitted;
+        const isCorrect = userChoice === q.correctKey;
+        const orderKeys = appState.optionOrder[q.id] || ["A", "B", "C", "D"];
+
+        const card = document.createElement("article");
+        card.id = `card-${q.id}`;
+        card.className = `bg-white dark:bg-slate-900 rounded-2xl border transition p-4 sm:p-6 shadow-xs ${
+          appState.activeQuestionId === q.id
+            ? "border-blue-400 dark:border-blue-600 ring-2 ring-blue-500/10"
+            : "border-slate-200/90 dark:border-slate-800"
+        }`;
+
+        card.addEventListener("click", () => {
+          if (appState.activeQuestionId !== q.id) {
+            appState.activeQuestionId = q.id;
+            updateActiveNavHighlight();
+          }
+        });
+
+        // Phần đầu câu hỏi
+        const headerDiv = document.createElement("div");
+        headerDiv.className = "flex items-start justify-between gap-3 mb-3";
+
+        const badgeGroup = document.createElement("div");
+        badgeGroup.className = "flex flex-wrap items-center gap-2";
+        badgeGroup.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-bold text-xs">
+            Câu ${idx + 1}
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs">
+            ${q.lesson} • Câu ${q.numInLesson} trên đề
+          </span>
+        `;
+
+        const starBtn = document.createElement("button");
+        starBtn.type = "button";
+        starBtn.title = isStarred ? "Bỏ đánh dấu sao" : "Đánh dấu câu hỏi để ôn lại";
+        starBtn.className = `p-2 rounded-xl border transition shrink-0 ${
+          isStarred
+            ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-500"
+            : "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500"
+        }`;
+        starBtn.innerHTML = `
+          <svg class="w-4 h-4 ${isStarred ? "fill-amber-400" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+        `;
+        starBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          appState.starred[q.id] = !appState.starred[q.id];
+          saveState();
+          renderStats();
+          renderQuestionNav();
+          starBtn.className = `p-2 rounded-xl border transition shrink-0 ${
+            appState.starred[q.id]
+              ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-500"
+              : "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500"
+          }`;
+          starBtn.querySelector("svg").classList.toggle("fill-amber-400", !!appState.starred[q.id]);
+          starBtn.querySelector("svg").classList.toggle("fill-none", !appState.starred[q.id]);
+          showToast(appState.starred[q.id] ? "Đã gắn dấu sao câu hỏi" : "Đã bỏ dấu sao");
+        });
+
+        headerDiv.appendChild(badgeGroup);
+        headerDiv.appendChild(starBtn);
+        card.appendChild(headerDiv);
+
+        // Nội dung câu hỏi
+        const promptEl = document.createElement("p");
+        promptEl.className = "text-slate-900 dark:text-white font-semibold text-base sm:text-[17px] leading-relaxed mb-4";
+        promptEl.textContent = `${q.prompt}:`;
+        card.appendChild(promptEl);
+
+        // Danh sách 4 phương án trả lời
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "grid grid-cols-1 gap-2.5";
+
+        const displayLabels = ["A", "B", "C", "D"];
+        orderKeys.forEach((origKey, displayIdx) => {
+          const displayLetter = displayLabels[displayIdx];
+          const optionText = q.options[origKey];
+          const isSelected = userChoice === origKey;
+          const isRightOption = q.correctKey === origKey;
+
+          let stateClasses =
+            "bg-slate-50/80 hover:bg-blue-50/70 dark:bg-slate-800/60 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700/90 text-slate-800 dark:text-slate-100";
+          let badgeClasses =
+            "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200";
+
+          if (showFeedback) {
+            if (isRightOption) {
+              stateClasses =
+                "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 dark:border-emerald-500 text-emerald-950 dark:text-emerald-100 font-medium";
+              badgeClasses =
+                "bg-emerald-600 border-emerald-600 text-white";
+            } else if (isSelected && !isRightOption) {
+              stateClasses =
+                "bg-rose-50 dark:bg-rose-950/50 border-rose-500 dark:border-rose-500 text-rose-950 dark:text-rose-100";
+              badgeClasses =
+                "bg-rose-600 border-rose-600 text-white";
+            }
+          } else if (isSelected) {
+            stateClasses =
+              "bg-blue-50 dark:bg-blue-950/50 border-blue-600 dark:border-blue-500 text-blue-950 dark:text-blue-100 font-medium";
+            badgeClasses =
+              "bg-blue-600 border-blue-600 text-white";
+          }
+
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.className = `option-card w-full text-left p-3 sm:p-3.5 rounded-xl border flex items-start gap-3 ${stateClasses}`;
+          optBtn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg border font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 ${badgeClasses}">
+              ${displayLetter}
+            </span>
+            <span class="text-sm sm:text-[15px] leading-snug flex-1">${optionText}</span>
+          `;
+
+          optBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            if (appState.mode === "exam" && appState.submitted) {
+              showToast("Bài thi đã nộp. Nhấn 'Làm lại' để làm lượt mới.");
+              return;
+            }
+            appState.answers[q.id] = origKey;
+            appState.activeQuestionId = q.id;
+            saveState();
+            renderStats();
+            renderQuestions();
+            renderQuestionNav();
+          });
+
+          optionsDiv.appendChild(optBtn);
+        });
+
+        card.appendChild(optionsDiv);
+
+        // Khối giải thích chi tiết (hiện khi đã chọn ở chế độ Luyện tập hoặc sau khi Nộp bài)
+        if (showFeedback) {
+          const expBox = document.createElement("div");
+          expBox.className = `mt-4 p-3.5 sm:p-4 rounded-xl border text-sm leading-relaxed ${
+            isCorrect
+              ? "bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/70 text-emerald-950 dark:text-emerald-100"
+              : "bg-amber-50/80 dark:bg-amber-950/35 border-amber-200 dark:border-amber-800/70 text-amber-950 dark:text-amber-100"
+          }`;
+
+          const statusLabel = userChoice
+            ? isCorrect
+              ? `<span class="font-bold text-emerald-700 dark:text-emerald-300">✓ Chính xác!</span> Đáp án đúng là <strong>${q.correctKey}</strong>.`
+              : `<span class="font-bold text-rose-700 dark:text-rose-300">✕ Chưa chính xác.</span> Bạn chọn <strong>${userChoice}</strong> — Đáp án đúng là <strong>${q.correctKey}</strong>.`
+            : `<span class="font-bold text-amber-700 dark:text-amber-300">Chưa trả lời.</span> Đáp án đúng là <strong>${q.correctKey}</strong>.`;
+
+          expBox.innerHTML = `
+            <div class="mb-1.5">${statusLabel}</div>
+            <div class="text-xs font-semibold opacity-90 mb-1">${q.note}</div>
+            <p class="text-xs sm:text-sm opacity-95">${q.explanation}</p>
+          `;
+          card.appendChild(expBox);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    // Render bảng điều hướng số câu hỏi
+    function renderQuestionNav() {
+      const grid = document.getElementById("questionNavGrid");
+      const list = getFilteredQuestions();
+      grid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `nav-${q.id}`;
+        const chosen = appState.answers[q.id];
+        const isStar = !!appState.starred[q.id];
+        const showResult = appState.mode === "practice" ? !!chosen : appState.submitted;
+
+        let cls =
+          "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-transparent";
+
+        if (showResult && chosen) {
+          if (chosen === q.correctKey) {
+            cls = "bg-emerald-500 hover:bg-emerald-600 text-white font-bold";
+          } else {
+            cls = "bg-rose-500 hover:bg-rose-600 text-white font-bold";
+          }
+        } else if (chosen) {
+          cls = "bg-blue-600 hover:bg-blue-700 text-white font-bold";
+        }
+
+        if (isStar) {
+          cls += " ring-2 ring-amber-400";
+        }
+
+        if (appState.activeQuestionId === q.id) {
+          cls += " outline-2 outline-offset-1 outline-slate-900 dark:outline-white";
+        }
+
+        btn.className = `h-9 rounded-xl text-xs font-semibold transition flex items-center justify-center ${cls}`;
+        btn.textContent = idx + 1;
+        btn.addEventListener("click", () => {
+          appState.activeQuestionId = q.id;
+          updateActiveNavHighlight();
+          const targetCard = document.getElementById(`card-${q.id}`);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateActiveNavHighlight() {
+      renderQuestionNav();
+    }
+
+    // Nộp bài và hiển thị tổng kết điểm
+    function submitQuiz(autoByTimer = false) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+
+      let correct = 0;
+      list.forEach(q => {
+        if (appState.answers[q.id] === q.correctKey) {
+          correct += 1;
+        }
+      });
+
+      appState.submitted = true;
+      clearInterval(timerInterval);
+      updateTimerUI();
+      saveState();
+
+      const score10 = ((correct / list.length) * 10).toFixed(2).replace(/\.00$/, "");
+      const summaryCard = document.getElementById("resultSummaryCard");
+      document.getElementById("summaryTitle").textContent =
+        `${autoByTimer ? "Hết giờ! " : ""}Bạn đạt ${score10} / 10 điểm (${correct}/${list.length} câu đúng)`;
+      document.getElementById("summarySubtitle").textContent =
+        correct === list.length
+          ? "Tuyệt vời! Bạn đã trả lời đúng toàn bộ câu hỏi trong phạm vi này."
+          : "Hãy xem lời giải thích từng câu hoặc chuyển sang chế độ 'Ôn câu sai / Đánh dấu sao' để củng cố thêm.";
+
+      summaryCard.classList.remove("hidden");
+      summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      renderStats();
+      renderQuestions();
+      renderQuestionNav();
+      showToast("Đã chấm điểm bài làm!");
+    }
+
+    // Render modal Bảng đáp án nhanh
+    function renderQuickKeyModal() {
+      const body = document.getElementById("quickKeyBody");
+      body.innerHTML = "";
+
+      const grouped = {};
+      QUESTIONS_DATA.forEach(q => {
+        if (!grouped[q.lesson]) {
+          grouped[q.lesson] = { title: q.lessonTitle, items: [] };
+        }
+        grouped[q.lesson].items.push(q);
+      });
+
+      Object.keys(grouped).forEach(lessonKey => {
+        const block = document.createElement("div");
+        block.className = "rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50/60 dark:bg-slate-800/40";
+
+        const titleEl = document.createElement("h4");
+        titleEl.className = "font-bold text-slate-900 dark:text-white mb-2.5 text-sm";
+        titleEl.textContent = grouped[lessonKey].title;
+        block.appendChild(titleEl);
+
+        const itemsWrap = document.createElement("div");
+        itemsWrap.className = "space-y-2";
+
+        grouped[lessonKey].items.forEach(q => {
+          const row = document.createElement("div");
+          row.className = "text-xs sm:text-sm flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 py-1.5 border-t border-slate-200/70 dark:border-slate-700/70 first:border-t-0 first:pt-0";
+          row.innerHTML = `
+            <div class="text-slate-700 dark:text-slate-200">
+              <strong class="text-blue-600 dark:text-blue-400">Câu ${q.numInLesson}:</strong> ${q.prompt}
+            </div>
+            <div class="shrink-0 font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg self-start">
+              Đáp án: ${q.correctKey} (${q.options[q.correctKey]})
+            </div>
+          `;
+          itemsWrap.appendChild(row);
+        });
+
+        block.appendChild(itemsWrap);
+        body.appendChild(block);
+      });
+    }
+
+    // Đồng bộ trạng thái nút chế độ và checkbox trộn
+    function syncControlsUI() {
+      const practiceBtn = document.getElementById("modePracticeBtn");
+      const examBtn = document.getElementById("modeExamBtn");
+
+      if (appState.mode === "practice") {
+        practiceBtn.className =
+          "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs";
+        examBtn.className =
+          "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        examBtn.className =
+          "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs";
+        practiceBtn.className =
+          "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+      }
+
+      document.getElementById("toggleShuffleQ").checked = !!appState.shuffleQ;
+      document.getElementById("toggleShuffleO").checked = !!appState.shuffleO;
+    }
+
+    function resetFilterToAll() {
+      appState.filter = "ALL";
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      syncControlsUI();
+      renderTopicFilters();
+      renderStats();
+      renderQuestions();
+      renderQuestionNav();
+      updateTimerUI();
+    }
+
+    // Gắn các sự kiện tương tác
+    function bindEvents() {
+      // Chế độ luyện tập / thi thử
+      document.getElementById("modePracticeBtn").addEventListener("click", () => {
+        appState.mode = "practice";
+        appState.submitted = false;
+        clearInterval(timerInterval);
+        document.getElementById("resultSummaryCard").classList.add("hidden");
+        saveState();
+        renderAll();
+        showToast("Chuyển sang chế độ Luyện tập phản hồi ngay");
+      });
+
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        appState.mode = "exam";
+        appState.submitted = false;
+        if (!appState.examSecondsLeft || appState.examSecondsLeft <= 0) {
+          appState.examSecondsLeft = 45 * 60;
+        }
+        document.getElementById("resultSummaryCard").classList.add("hidden");
+        saveState();
+        startExamTimer();
+        renderAll();
+        showToast("Chế độ Thi thử tính giờ (45 phút) đã bật");
+      });
+
+      // Trộn câu hỏi
+      document.getElementById("toggleShuffleQ").addEventListener("change", e => {
+        appState.shuffleQ = e.target.checked;
+        regenerateQuestionOrder(appState.shuffleQ);
+        saveState();
+        renderAll();
+        showToast(appState.shuffleQ ? "Đã trộn thứ tự câu hỏi" : "Đã khôi phục thứ tự câu hỏi gốc");
+      });
+
+      // Trộn đáp án
+      document.getElementById("toggleShuffleO").addEventListener("change", e => {
+        appState.shuffleO = e.target.checked;
+        regenerateOptionOrders(appState.shuffleO);
+        saveState();
+        renderQuestions();
+        showToast(appState.shuffleO ? "Đã trộn thứ tự đáp án A/B/C/D" : "Đã khôi phục thứ tự đáp án gốc");
+      });
+
+      // Nộp bài
+      document.getElementById("btnSubmitQuiz").addEventListener("click", () => submitQuiz(false));
+
+      // Câu trước / Câu sau
+      const moveQuestion = step => {
+        const list = getFilteredQuestions();
+        if (list.length === 0) return;
+        const currIdx = Math.max(0, list.findIndex(q => q.id === appState.activeQuestionId));
+        const nextIdx = (currIdx + step + list.length) % list.length;
+        const targetQ = list[nextIdx];
+        appState.activeQuestionId = targetQ.id;
+        renderQuestionNav();
+        const el = document.getElementById(`card-${targetQ.id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+
+      document.getElementById("btnPrevQ").addEventListener("click", () => moveQuestion(-1));
+      document.getElementById("btnNextQ").addEventListener("click", () => moveQuestion(1));
+
+      // Nút trên banner kết quả
+      document.getElementById("btnFilterWrongAfterSubmit").addEventListener("click", () => {
+        appState.filter = "WRONG_OR_STAR";
+        appState.mode = "practice";
+        appState.submitted = false;
+        document.getElementById("resultSummaryCard").classList.add("hidden");
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("btnHideSummary").addEventListener("click", () => {
+        document.getElementById("resultSummaryCard").classList.add("hidden");
+      });
+
+      // Modal đáp án nhanh
+      const quickModal = document.getElementById("quickKeyModal");
+      document.getElementById("btnQuickKey").addEventListener("click", () => {
+        renderQuickKeyModal();
+        quickModal.classList.remove("hidden");
+      });
+      document.getElementById("btnCloseQuickKey").addEventListener("click", () => {
+        quickModal.classList.add("hidden");
+      });
+      quickModal.addEventListener("click", e => {
+        if (e.target === quickModal) quickModal.classList.add("hidden");
+      });
+
+      // Modal xác nhận làm lại
+      const resetModal = document.getElementById("confirmResetModal");
+      document.getElementById("btnResetAll").addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+      });
+      document.getElementById("btnCancelReset").addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+      });
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        appState.answers = {};
+        appState.submitted = false;
+        appState.examSecondsLeft = 45 * 60;
+        if (appState.shuffleQ) regenerateQuestionOrder(true);
+        if (appState.shuffleO) regenerateOptionOrders(true);
+        document.getElementById("resultSummaryCard").classList.add("hidden");
+        resetModal.classList.add("hidden");
+        saveState();
+        startExamTimer();
+        renderAll();
+        showToast("Đã làm mới bài trắc nghiệm");
+      });
+
+      // Đổi giao diện sáng / tối
+      document.getElementById("btnThemeToggle").addEventListener("click", () => {
+        appState.darkMode = !appState.darkMode;
+        document.documentElement.classList.toggle("dark", appState.darkMode);
+        saveState();
+      });
+    }
+
+    // Khởi tạo ứng dụng
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      if (!appState.optionOrder || Object.keys(appState.optionOrder).length === 0) {
+        regenerateOptionOrders(!!appState.shuffleO);
+      }
+      bindEvents();
+      startExamTimer();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
